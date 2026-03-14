@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عصير النجوم</title>
+    
+    <!-- Bootstrap RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Speed Dial -->
+    <div class="speed-dial" id="speedDial">
+        <div class="speed-dial-actions" id="speedDialActions">
+            <a href="https://wa.me/966570595003" target="_blank" class="sd-btn sd-whatsapp" aria-label="واتساب">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="tel:+966570595003" class="sd-btn sd-phone" aria-label="اتصال">
+                <i class="fas fa-phone-alt"></i>
+            </a>
+        </div>
+        <button class="sd-main-btn" style="background-color: #2ea84f;" id="sdMainBtn" onclick="toggleSpeedDial()" aria-label="تواصل معنا">
+            <i class="fas fa-headset sd-icon-open"></i>
+            <i class="fas fa-times sd-icon-close"></i>
+        </button>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand logo-brand" href="#home">
+                <img src="data:image/png;base64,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" alt="عصير النجوم" class="navbar-logo" style="height:40px; width:40px; object-fit:contain; margin-left:8px;">
+                <span class="brand-text" style="font-family:'Amiri',serif; font-size:1.4rem; color:white; font-weight:900;">عصير النجوم</span>
+            </a>
+            
+            <!-- Social Icons - للموبايل فقط -->
+            <div class="navbar-social-icons">
+                <a href="#" target="_blank" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+                <a href="#" target="_blank" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border:none; box-shadow:none; outline:none;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">عن المحل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">قائمة العصائر</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#offers">العروض</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">التواصل</a>
+                    </li>
+                </ul>
+                </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="hero-overlay"></div>
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=1920&h=1080&fit=crop" class="d-block w-100" alt="عصائر طازجة">
+                    <div class="carousel-caption">
+                        <h1 class="display-2 fw-bold" style="color:white;" data-aos="fade-down">عصير النجوم 🌟</h1>
+                        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">أطيب العصائر الطازجة والمشروبات المنعشة</p>
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#menu" class="btn btn-primary btn-lg me-3">استكشف القائمة</a>
+                            <a href="https://wa.me/966570595003" class="btn btn-outline-light btn-lg">اطلب الآن</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="hero-overlay"></div>
+                    <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=1920&h=1080&fit=crop" class="d-block w-100" alt="مانجو طازج">
+                    <div class="carousel-caption">
+                        <h1 class="display-2 fw-bold" style="color:white;" data-aos="fade-down">طازج كل يوم 🥭</h1>
+                        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">فواكه طازجة ومكونات طبيعية 100%</p>
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#menu" class="btn btn-primary btn-lg me-3">استكشف القائمة</a>
+                            <a href="https://wa.me/966570595003" class="btn btn-outline-light btn-lg">اطلب الآن</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="hero-overlay"></div>
+                    <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=1920&h=1080&fit=crop" class="d-block w-100" alt="فواكه ملونة">
+                    <div class="carousel-caption">
+                        <h1 class="display-2 fw-bold" style="color:white;" data-aos="fade-down">صحة وطعم 🍓🍊</h1>
+                        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">نقدم لكم أشهى العصائر بكل حب وعناية</p>
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <a href="#menu" class="btn btn-primary btn-lg me-3">استكشف القائمة</a>
+                            <a href="https://wa.me/966570595003" class="btn btn-outline-light btn-lg">اطلب الآن</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section py-5">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold">قائمة عصائرنا الطازجة</h2>
+            </div>
+            
+            <!-- Search Box -->
+            <div class="row justify-content-center mb-4" data-aos="fade-up">
+                <div class="col-lg-6">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="menuSearch" class="form-control" placeholder="ابحث عن عصيرك المفضل...">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Buttons - Sticky -->
+        <div class="menu-filter-section" data-aos="fade-up">
+            <div class="container">
+                <div class="filter-buttons text-center">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-th-large"></i> جميع الفئات
+                    </button>
+                    <button class="filter-btn" data-filter="fresh">
+                        <i class="fas fa-lemon"></i> طازج
+                    </button>
+                    <button class="filter-btn" data-filter="mixed">
+                        <i class="fas fa-blender"></i> مشكل
+                    </button>
+                    <button class="filter-btn" data-filter="shakes">
+                        <i class="fas fa-ice-cream"></i> شيك
+                    </button>
+                    <button class="filter-btn" data-filter="cold">
+                        <i class="fas fa-snowflake"></i> بارد
+                    </button>
+                    <button class="filter-btn" data-filter="hot">
+                        <i class="fas fa-mug-hot"></i> ساخن
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="menu-grid" id="menuGrid"></div>
+            <div id="noResults" class="text-center py-5" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">لا توجد نتائج</h4>
+                <p class="text-muted">جرب البحث بكلمات أخرى</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="offers" class="offers-section py-5">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold">عروضنا المميزة 🎉</h2>
+                <p class="lead text-muted">لا تفوت فرصة الحصول على أفضل العروض</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Offer 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+                    <div class="offer-card">
+                        <div class="offer-badge">
+                            <span>خصم 20%</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&h=400&fit=crop" alt="عرض عائلي" class="img-fluid">
+                        <div class="offer-content">
+                            <h4>طقم العائلة 🏠</h4>
+                            <p>4 عصائر طازجة من اختيارك + عصير مشكل كبير مجاناً</p>
+                            <div class="offer-price">
+                                <span class="old-price">80 ريال</span>
+                                <span class="new-price">64 ريال</span>
+                            </div>
+                            <!-- <a href="https://wa.me/966570595003" class="btn btn-primary w-100 mt-3">اطلب الآن</a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="offer-card">
+                        <div class="offer-badge bg-success">
+                            <span>عرض خاص</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=500&h=350&fit=crop" alt="عرض الأصدقاء" class="img-fluid">
+                        <div class="offer-content">
+                            <h4>طقم الأصدقاء 👫</h4>
+                            <p>2 شيك كبير + 2 موهيتو + مشكل فواكه مجاناً</p>
+                            <div class="offer-price">
+                                <span class="old-price">70 ريال</span>
+                                <span class="new-price">55 ريال</span>
+                            </div>
+                            <!-- <a href="https://wa.me/966570595003" class="btn btn-primary w-100 mt-3">اطلب الآن</a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="offer-card">
+                        <div class="offer-badge bg-warning">
+                            <span>الأكثر طلباً ⭐</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=500&h=350&fit=crop" class="img-fluid" alt="عرض يومي">
+                        <div class="offer-content">
+                            <h4>عرض اليوم ☀️</h4>
+                            <p>عصير برتقال كبير + شيك موز كبير بسعر منخفض</p>
+                            <div class="offer-price">
+                                <span class="old-price">40 ريال</span>
+                                <span class="new-price">30 ريال</span>
+                            </div>
+                            <!-- <a href="https://wa.me/966570595003" class="btn btn-primary w-100 mt-3">اطلب الآن</a> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <!-- <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <span class="subtitle">تواصل معنا</span>
+                <h2 class="display-4 fw-bold">نسعد بخدمتكم 🍹</h2>
+            </div>
+
+            <div class="contact-pills-wrapper" data-aos="fade-up">
+
+                <a href="tel:0570595003" class="contact-pill">
+                    <div class="contact-pill-text">
+                        <span class="cp-title">اتصل بنا</span>
+                        <span class="cp-value">0570595003</span>
+                    </div>
+                    <div class="contact-pill-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/966570595003" class="contact-pill" target="_blank">
+                    <div class="contact-pill-text">
+                        <span class="cp-title">واتساب</span>
+                        <span class="cp-value">تواصل معنا</span>
+                    </div>
+                    <div class="contact-pill-icon whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </a>
+
+                <div class="contact-pill no-hover">
+                    <div class="contact-pill-text">
+                        <span class="cp-title">مواعيد العمل</span>
+                        <span class="cp-value">يومياً &nbsp;|&nbsp; 08:00 ص – 12:00 ص</span>
+                    </div>
+                    <div class="contact-pill-icon clock">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <p class="lead mb-3">يوجد لدينا توصيل طلبات لجميع المناطق</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="https://wa.me/966570595003" class="btn btn-success btn-lg" target="_blank">
+                        <i class="fab fa-whatsapp me-2"></i>اطلب عبر واتساب
+                    </a>
+                    <a href="tel:0570595003" class="btn btn-call btn-lg">
+                        <i class="fas fa-phone-alt me-2"></i>اتصل بنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=800&h=600&fit=crop" alt="عصير النجوم" class="img-fluid rounded-4 shadow-lg">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="section-title mb-4">
+                        <span class="subtitle">من نحن</span>
+                        <h2 class="display-4 fw-bold">مرحباً بكم في عصير النجوم 🌟</h2>
+                    </div>
+                    <p class="lead mb-4">نأخذكم في رحلة من النكهات الطبيعية الأصيلة، عصائر طازجة من أجود الفواكه، نقدمها لكم بكل حب وعناية للحفاظ على صحتكم وسعادتكم.</p>
+                    <div class="about-features">
+                        <div class="about-feature-item mb-3">
+                            <i class="fas fa-check-circle text-primary me-2"></i>
+                            <span>فواكه طازجة مختارة يومياً</span>
+                        </div>
+                        <div class="about-feature-item mb-3">
+                            <i class="fas fa-check-circle text-primary me-2"></i>
+                            <span>عصائر طبيعية 100% بدون إضافات</span>
+                        </div>
+                        <div class="about-feature-item mb-3">
+                            <i class="fas fa-check-circle text-primary me-2"></i>
+                            <span>وصفات مميزة ونكهات لا تُنسى</span>
+                        </div>
+                        <div class="about-feature-item mb-3">
+                            <i class="fas fa-check-circle text-primary me-2"></i>
+                            <span>خدمة توصيل سريعة لجميع المناطق</span>
+                        </div>
+                    </div>
+                    <div class="working-hours mt-4 p-4 rounded-3">
+                        <h5 class="mb-3"><i class="far fa-clock me-2"></i>مواعيد العمل</h5>
+                        <p class="mb-0 fw-bold" style="color:var(--primary-color);">يومياً: من 08:00 صباحاً إلى 12:00 منتصف الليل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-3">
+                        <i class="fas fa-star"></i>
+                        <span>عصير النجوم</span>
+                    </div>
+                    <p class="text-muted">نقدم لكم أشهى العصائر الطازجة والمشروبات الصحية المحضرة بكل حب وعناية، لتستمتعوا بتجربة رائعة لا تُنسى.</p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="mb-3">روابط سريعة</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن المحل</a></li>
+                        <li><a href="#menu">قائمة العصائر</a></li>
+                        <li><a href="#offers">العروض</a></li>
+                        <li><a href="#contact">التواصل</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="mb-3">تابعنا</h5>
+                    <div class="social-links">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/966570595003" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="mb-0 text-muted">© 2025 عصير النجوم. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
